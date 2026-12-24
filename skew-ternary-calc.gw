@@ -200,16 +200,16 @@ import (
 	"strings"
 )
 
-@<Constants@>@;
-@<Type definitions@>@;
-@<Global variables@>@;
-@<Subroutines@>@;
+@<Constants@>
+@<Type definitions@>
+@<Global variables@>
+@<Subroutines@>
 
 func main() {
-	@<Local variables@>@;
-	@<Process the command line@>@;
-	@<Find and print the three conjugates of |T|@>@;
-	@<Find and print the corresponding planar maps@>@;
+	@<Local variables@>
+	@<Process the command line@>
+	@<Find and print the three conjugates of |T|@>
+	@<Find and print the corresponding planar maps@>
 }
 
 @ We don't deal with the empty tree; there must be at least one node.
@@ -219,7 +219,7 @@ if len(os.Args) == 1 {
 	fmt.Fprintf(os.Stderr, "Usage: %s node_1 node_2 ... node_n\n", os.Args[0])
 	os.Exit(1)
 }
-@<Parse the arguments, complaining and quitting if they aren't a skew tree@>@;
+@<Parse the arguments, complaining and quitting if they aren't a skew tree@>
 
 @* Parsing.
 First things first: we have to get the tree into memory in a convenient form.
@@ -298,10 +298,10 @@ for j = 1; j < len(os.Args); j++ {
 		abort2("has already been defined", j, c, 11)
 	}
 	inputnode[c].rank = sentinel
-	@<Attach the three children@>@;
+	@<Attach the three children@>
 }
 n = len(os.Args) - 1
-@<Insert the buds and compute the ranks@>@;
+@<Insert the buds and compute the ranks@>
 
 @ The left, middle, and right children look exactly alike, so I've folded them
 into a single loop. Knuth wrote the three out in full, which gives each one its
@@ -361,7 +361,7 @@ if inputbud[1].parent == 0 {
 inputbud[1].rank = -2 // bud number 1 is the ``root bud,'' above the root node
 setmate(inputbud[1].parent) // locate and define its mate
 fillbuds(inputbud[1].parent, 0)
-@<Make sure that the tree was completely filled@>@;
+@<Make sure that the tree was completely filled@>
 
 @ The |setmate| function allocates two new buds. Its parameter names the node
 where we discovered the existence of such buds.
@@ -373,9 +373,9 @@ links.
 @<Subroutines@>=
 func setmate(p int) {
 	var q, d int
-	@<Allocate two new buds@>@;
-	@<Go up through middle links, then cross over@>@;
-	@<Go down through middle links and place the mate@>@;
+	@<Allocate two new buds@>
+	@<Go up through middle links, then cross over@>
+	@<Go down through middle links and place the mate@>
 }
 
 @ Only for the root bud (number~$1$) is the parent of the mate already known.
@@ -446,7 +446,7 @@ func fillbuds(p, r int) {
 		os.Exit(30)
 	}
 	inputnode[p].rank = r
-	@<Visit the three children in turn, putting buds in the empty slots@>@;
+	@<Visit the three children in turn, putting buds in the empty slots@>
 }
 
 @ The three children do the same thing, each with its own rank. If there's a
@@ -514,9 +514,9 @@ var (
 )
 
 @ @<Find and print the three conjugates of |T|@>=
-@<Create the state chart@>@;
-@<Print the tree with all buds shown@>@;
-@<Print the conjugates from the state chart@>@;
+@<Create the state chart@>
+@<Print the tree with all buds shown@>
+@<Print the conjugates from the state chart@>
 
 @ The state chart is created by a recursive function |createsteps|, analogous to
 |fillbuds|.
@@ -892,11 +892,11 @@ report the number of components (assuming planarity).
 @<Subroutines@>=
 func printAlpha() {
 	var c, f, v int
-	@<Print and count the vertex cycles@>@;
+	@<Print and count the vertex cycles@>
 	if v != verts {
 		confusion("vertex count")
 	}
-	@<Print and count the face cycles@>@;
+	@<Print and count the face cycles@>
 	c = (v - (n + 1) + f) >> 1
 	plural := "s"
 	if c == 1 {
@@ -1132,18 +1132,18 @@ when the tree has only one node, so this extra context is needed.)
 @<Subroutines@>=
 func rnbpmJS(s, r, h int) {
 	var i, j, k, l, m, p, q, t, tt, apip, steps int
-	@<Determine the number |m| of initial rank~$0$ nodes, and stack them@>@;
+	@<Determine the number |m| of initial rank~$0$ nodes, and stack them@>
 	apip = pip(r, 2) // the pip where the next block will be attached
 	for m != 0 {
 		m--
 		t = stk[h+m]
-		@<Copy the tree $T$ underlying the next $T^*$ into |chartstack[s+1]|@>@;
-		@<Check that the bracketing arc is in place@>@;
+		@<Copy the tree $T$ underlying the next $T^*$ into |chartstack[s+1]|@>
+		@<Check that the bracketing arc is in place@>
 		steps++
 		if l < 0 {
 			p = pip(t, 1) // the \RNBPM/ for an empty tree is the unadorned root edge
 		} else {
-			@<Build the \RNBPM/ for |chartstack[s+1]|@>@;
+			@<Build the \RNBPM/ for |chartstack[s+1]|@>
 		}
 		splice(irot(p), apip) // splice the new \RNBPM/ to the previous fragment
 		apip = pip(t, 2)
@@ -1247,8 +1247,8 @@ ternary trees of interest.
 @<Find and print the corresponding planar maps@>=
 for j = 0; j < 4; j++ {
 	fmt.Printf("--- JS map for T%s ---\n", strings.Repeat("+", j))
-	@<Create the initial permutation@>@;
-	@<Copy the chart of the |j|th skew tree into |chartstack[0]|@>@;
+	@<Create the initial permutation@>
+	@<Copy the chart of the |j|th skew tree into |chartstack[0]|@>
 	stk[0] = inputbud[stack[j+offset-2]].parent
 	rnbpmJS(0, '*', 0)
 	printAlpha()
@@ -1378,16 +1378,16 @@ chart is followed by a special step whose |second| field is |sentinel| and whose
 @<Subroutines@>=
 func rnbpmDDP(s, r int) {
 	var c, i, j, jj, k, p, q, rr, steps int
-	@<Find the last rank~$0$ node |c| in preorder, and its parent |p|@>@;
-	@<Copy $R^-$ into |chartstack[s+1]|, where $R$ is $c$'s right subtree@>@;
+	@<Find the last rank~$0$ node |c| in preorder, and its parent |p|@>
+	@<Copy $R^-$ into |chartstack[s+1]|, where $R$ is $c$'s right subtree@>
 	if rr != 0 {
 		rnbpmDDP(s+1, c) // recursively build the \RNBPM/ for $T$
 	}
-	@<Copy the rest of the tree into |chartstack[s+1]|@>@;
+	@<Copy the rest of the tree into |chartstack[s+1]|@>
 	if p != 0 {
 		rnbpmDDP(s+1, r) // recursively build the \RNBPM/ for $S$
 	}
-	@<Tie everything together with three magic splices@>@;
+	@<Tie everything together with three magic splices@>
 }
 
 @ The steps of the chart follow preorder.
@@ -1518,8 +1518,8 @@ as before.
 @<Find and print the corresponding planar maps@>=
 for j = 0; j < 4; j++ {
 	fmt.Printf("--- DDP map for T%s ---\n", strings.Repeat("+", j))
-	@<Create the initial permutation@>@;
-	@<Copy the chart of the |j|th skew tree into |chartstack[0]|@>@;
+	@<Create the initial permutation@>
+	@<Copy the chart of the |j|th skew tree into |chartstack[0]|@>
 	chartstack[0][k].first = inputbud[stack[j+offset-2]].parent
 	chartstack[0][k].second = sentinel
 	rnbpmDDP(0, '*')
