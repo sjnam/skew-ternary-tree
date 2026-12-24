@@ -1142,9 +1142,7 @@ func rnbpmJS(s, r, h int) {
 		steps++
 		if l < 0 {
 			p = pip(t, 1) // the \RNBPM/ for an empty tree is the unadorned root edge
-		} else {
-			@<Build the \RNBPM/ for |chartstack[s+1]|@>
-		}
+		} else @<Build the \RNBPM/ for |chartstack[s+1]|@>
 		splice(irot(p), apip) // splice the new \RNBPM/ to the previous fragment
 		apip = pip(t, 2)
 	}
@@ -1229,16 +1227,18 @@ identify the pip |p| directly while copying the chart. But I didn't have time to
 stop and figure it out.''
 
 @<Build the \RNBPM/ for |chartstack[s+1]|@>=
-if chartstack[s+1][2].second != 0 {
-	stk[h+m] = chartstack[s+1][2].first
-} else if chartstack[s+1][3].second != 0 {
-	stk[h+m] = chartstack[s+1][3].first
-} else {
-	stk[h+m] = tt
-}
-rnbpmJS(s+1, t, h+m)
-for p = alphainv[pip(t, 3)]; l != 0; l-- {
-	p = alphainv[p]
+{
+	if chartstack[s+1][2].second != 0 {
+		stk[h+m] = chartstack[s+1][2].first
+	} else if chartstack[s+1][3].second != 0 {
+		stk[h+m] = chartstack[s+1][3].first
+	} else {
+		stk[h+m] = tt
+	}
+	rnbpmJS(s+1, t, h+m)
+	for p = alphainv[pip(t, 3)]; l != 0; l-- {
+		p = alphainv[p]
+	}
 }
 
 @ Okay, |rnbpmJS| is finished. Here's how we apply it to each of the four skew
